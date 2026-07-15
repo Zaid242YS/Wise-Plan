@@ -1,0 +1,1988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Execute Your Brilliant Now — Digital Planner Business Blueprint</title>
+<style>
+  :root{
+    --orange:#C2410C;
+    --orange-deep:#9A3412;
+    --orange-bright:#EA580C;
+    --orange-soft:#FFF1E7;
+    --orange-soft2:#FFF8F3;
+    --ink:#2B1A12;
+    --muted:#8A7466;
+    --line:#F0E2D8;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--white);color:var(--ink);min-height:100vh;
+  }
+  /* ============ TOP HEADER ============ */
+  header.blueprint-head{
+    background:linear-gradient(120deg,var(--orange-deep) 0%,var(--orange) 45%,var(--orange-bright) 100%);
+    color:#fff;padding:26px 28px 22px;position:relative;overflow:hidden;
+  }
+  header.blueprint-head::after{
+    content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;
+    background:rgba(255,255,255,.09);
+  }
+  header.blueprint-head .eyebrow{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+  header.blueprint-head h1{font-size:clamp(22px,3.4vw,34px);font-weight:800;letter-spacing:-.5px;margin:8px 0 6px}
+  header.blueprint-head .tagline{font-size:13px;font-weight:600;opacity:.92;max-width:760px;line-height:1.5}
+  header.blueprint-head .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  header.blueprint-head .chip{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.3px;
+  }
+  /* ============ LAYOUT ============ */
+  .layout{display:flex;align-items:stretch;min-height:70vh}
+  nav.tabs{
+    width:30%;flex:0 0 30%;background:var(--orange-soft2);
+    border-right:1px solid var(--line);padding:20px 16px 40px;
+  }
+  nav.tabs .nav-label{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin:0 6px 12px}
+  nav.tabs button.tab{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:14px;padding:13px 14px;margin-bottom:9px;
+    font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:.18s;
+  }
+  nav.tabs button.tab .ico{font-size:16px;flex:0 0 auto}
+  nav.tabs button.tab .caret{margin-left:auto;font-weight:800;color:#D8C6BA;transition:.18s}
+  nav.tabs button.tab:hover{border-color:var(--orange-bright);color:var(--orange);transform:translateX(2px)}
+  nav.tabs button.tab:hover .caret{color:var(--orange-bright)}
+  nav.tabs button.tab.active{
+    background:linear-gradient(105deg,var(--orange),var(--orange-bright));
+    color:#fff;border-color:var(--orange);box-shadow:0 10px 22px rgba(194,65,12,.28);
+  }
+  nav.tabs button.tab.active .caret{color:#fff;transform:rotate(90deg)}
+  nav.tabs .hint{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.5;margin:14px 6px 0}
+  main.panel{width:70%;flex:0 0 70%;padding:24px 28px 60px;background:#fff}
+  .panel-inner{max-width:900px}
+  .panel h2{font-size:22px;font-weight:800;letter-spacing:-.3px;color:var(--ink);display:inline-block;position:relative;margin-bottom:6px}
+  .panel h2::after{content:"";position:absolute;left:0;right:28%;bottom:-6px;height:4px;border-radius:4px;background:var(--orange-bright)}
+  .panel .sub{margin:16px 0 20px;font-size:13px;color:var(--muted);font-weight:600;line-height:1.6}
+  .pane{display:none;animation:fade .3s ease}
+  .pane.open{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  /* ============ CARDS / LISTS ============ */
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+  .card.tint{background:var(--orange-soft);border-color:#F6D9C6}
+  .card h3{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--orange);text-transform:uppercase;margin-bottom:10px}
+  .rank-item{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:#fff}
+  .rank-item .rh{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;transition:.15s}
+  .rank-item .rh:hover{background:var(--orange-soft2)}
+  .rank-item .rn{
+    width:30px;height:30px;flex:0 0 30px;border-radius:50%;
+    background:var(--orange-soft);color:var(--orange);
+    font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .rank-item.top3 .rn{background:linear-gradient(120deg,var(--orange),var(--orange-bright));color:#fff}
+  .rank-item .rt{flex:1;font-size:13.5px;font-weight:700;line-height:1.4}
+  .rank-item .rc{color:#D8C6BA;font-weight:800;transition:.18s}
+  .rank-item.open .rc{transform:rotate(90deg);color:var(--orange-bright)}
+  .rank-item .rd{display:none;border-top:1px dashed var(--line);background:var(--orange-soft2);padding:13px 15px}
+  .rank-item.open .rd{display:block;animation:fade .25s ease}
+  .vol{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .vol .vnum{font-size:22px;font-weight:800;color:var(--orange)}
+  .vol .vlab{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  .vol .vbar{flex:1 1 160px;height:8px;border-radius:8px;background:#F3E4D9;overflow:hidden;min-width:120px}
+  .vol .vbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--orange),var(--orange-bright))}
+  .vnote{font-size:11px;color:var(--muted);font-weight:600;margin-top:9px;line-height:1.5}
+  .comp{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:10px;background:#fff}
+  .comp .rn{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--orange-soft);color:var(--orange);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .comp .cb2{flex:1}
+  .comp .cn{font-size:13.5px;font-weight:800}
+  .comp .cd{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+  .comp a.visit{
+    display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--orange);
+    text-decoration:none;border:1.5px solid var(--orange-bright);border-radius:20px;padding:5px 13px;transition:.15s;
+  }
+  .comp a.visit:hover{background:var(--orange-bright);color:#fff}
+  .dom{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:11px 4px;font-size:13.5px;font-weight:700}
+  .dom:last-child{border-bottom:0}
+  .dom .rn{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--orange-soft);color:var(--orange);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .dom .dnote{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--muted)}
+  .chk{display:flex;align-items:flex-start;gap:11px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+  .chk:last-child{border-bottom:0}
+  .chk .box{
+    width:20px;height:20px;flex:0 0 20px;border:2px solid #E3CDBD;border-radius:6px;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;transition:.15s;background:#fff;
+    font-size:12px;color:#fff;font-weight:800;
+  }
+  .chk.done .box{background:var(--orange-bright);border-color:var(--orange-bright)}
+  .chk .ct{flex:1;font-size:13px;font-weight:600;line-height:1.55}
+  .chk .ct b{font-weight:800}
+  .chk.done .ct{color:#B7A190;text-decoration:line-through}
+  /* ============ DASHBOARD ============ */
+  .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fld label{display:block;font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+  .fld input{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;
+    font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:#fff;outline:none;transition:.15s;
+  }
+  .fld input:focus{border-color:var(--orange-bright);box-shadow:0 0 0 3px rgba(234,88,12,.14)}
+  .big-rev{
+    background:linear-gradient(120deg,var(--orange-deep),var(--orange) 55%,var(--orange-bright));
+    color:#fff;border-radius:18px;padding:22px;text-align:center;margin:14px 0;
+  }
+  .big-rev .brl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+  .big-rev .brn{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1px;margin-top:4px}
+  .big-rev .brs{font-size:11.5px;font-weight:700;opacity:.9;margin-top:6px}
+  .chart{display:flex;align-items:flex-end;gap:18px;height:190px;padding:10px 8px 0;border-bottom:2px solid var(--line)}
+  .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .chart .bar{width:70%;max-width:86px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,var(--orange-bright),var(--orange));transition:height .35s ease;min-height:4px}
+  .chart .col.mid .bar{background:linear-gradient(180deg,#F97316,var(--orange-deep));box-shadow:0 -4px 14px rgba(234,88,12,.35)}
+  .chart .bv{font-size:12.5px;font-weight:800;color:var(--orange);margin-bottom:6px}
+  .chart-x{display:flex;gap:18px;padding:8px 8px 0}
+  .chart-x span{flex:1;text-align:center;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.4px}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center;background:var(--orange-soft2)}
+  .stat b{display:block;font-size:19px;font-weight:800;color:var(--orange)}
+  .stat span{font-size:9.5px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  /* ============ PROMPTS / RESOURCES ============ */
+  .prompt-box{
+    border:1.5px solid #F3D3BC;background:var(--orange-soft2);border-radius:14px;
+    padding:15px;font-size:12.5px;line-height:1.65;font-weight:600;color:#4A382C;
+    white-space:pre-wrap;word-wrap:break-word;
+  }
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:8px;margin-top:11px;
+    background:var(--orange-bright);color:#fff;border:0;border-radius:12px;
+    padding:11px 20px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.15s;
+  }
+  .copy-btn:hover{background:var(--orange);transform:translateY(-1px);box-shadow:0 8px 18px rgba(194,65,12,.3)}
+  .copy-btn.copied{background:#16A34A}
+  .res-links a{color:var(--orange);font-weight:800;text-decoration:none;border-bottom:1.5px solid #F5C9A8}
+  .res-links a:hover{color:var(--orange-deep);border-color:var(--orange-deep)}
+  .res-links li{margin:9px 0;font-size:13px;font-weight:600;line-height:1.6;list-style:none;padding-left:20px;position:relative}
+  .res-links li::before{content:"→";position:absolute;left:0;color:var(--orange-bright);font-weight:800}
+  /* ============ PREVIEW ============ */
+  .preview-frame{
+    width:100%;min-height:720px;border:1px solid var(--line);border-radius:20px;
+    box-shadow:0 24px 50px -18px rgba(43,26,18,.25);background:#fff;
+  }
+  .preview-note{
+    background:var(--orange-soft);border:1px solid #F6D9C6;border-radius:14px;
+    padding:14px 16px;font-size:13px;font-weight:600;line-height:1.6;color:#5A3A26;margin-bottom:16px;
+  }
+  footer.bp-foot{border-top:1px solid var(--line);padding:16px 28px;font-size:11px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--orange-soft2)}
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:820px){
+    .layout{flex-direction:column}
+    nav.tabs,main.panel{width:100%;flex:0 0 auto}
+    nav.tabs{border-right:0;border-bottom:1px solid var(--line);padding-bottom:16px}
+    .dash-grid{grid-template-columns:1fr}
+    .stat-row{grid-template-columns:1fr 1fr}
+    main.panel{padding:20px 16px 50px}
+    .preview-frame{min-height:720px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADINGS AT THE TOP ================= -->
+<header class="blueprint-head">
+  <div class="eyebrow">Digital Product Business Blueprint</div>
+  <h1>Execute Your Brilliant Now — Undated Digital Planner</h1>
+  <div class="tagline">Your complete launch blueprint for an evergreen, undated digital planner built for online business owners &amp; entrepreneurs — sold on Payhip and fuelled by Meta, Google &amp; TikTok traffic.</div>
+  <div class="chips">
+    <span class="chip">📋 Digital Planner</span>
+    <span class="chip">💼 Online Business / Entrepreneurs</span>
+    <span class="chip">♾️ Undated · Evergreen</span>
+    <span class="chip">🔵 Blue Accent</span>
+    <span class="chip">📄 Portrait</span>
+    <span class="chip">📦 Payhip</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ================= LEFT TABS (30%) ================= -->
+  <nav class="tabs" id="tabs">
+    <div class="nav-label">Blueprint Sections</div>
+    <button class="tab" data-pane="preview"><span class="ico">👁️</span>Planner Preview<span class="caret">›</span></button>
+    <button class="tab" data-pane="dashboard"><span class="ico">🏠</span>Main Dashboard<span class="caret">›</span></button>
+    <button class="tab" data-pane="titles"><span class="ico">1️⃣</span>10 Digital Product Titles<span class="caret">›</span></button>
+    <button class="tab" data-pane="competitors"><span class="ico">2️⃣</span>10 Competitors (not big, well-known brands)<span class="caret">›</span></button>
+    <button class="tab" data-pane="domains"><span class="ico">3️⃣</span>10 Domains/brand names to Choose From<span class="caret">›</span></button>
+    <button class="tab" data-pane="blogs"><span class="ico">4️⃣</span>10 Blog Ideas (for initial blog postings)<span class="caret">›</span></button>
+    <button class="tab" data-pane="checklist"><span class="ico">5️⃣</span>Step-by-Step Checklist<span class="caret">›</span></button>
+    <button class="tab" data-pane="resources"><span class="ico">6️⃣</span>Resources<span class="caret">›</span></button>
+    <div class="hint">Tap a section to open it. Tap it again to close it and return to the Main Dashboard.</div>
+  </nav>
+
+  <!-- ================= RIGHT PANEL (70%) ================= -->
+  <main class="panel">
+    <div class="panel-inner">
+
+      <!-- ===== PLANNER PREVIEW ===== -->
+      <section class="pane" id="pane-preview">
+        <h2>👁️ Planner Preview</h2>
+        <div class="sub">A live, tappable mock-up of your finished product.</div>
+        <div class="preview-note">This is exactly what your planner will look like once built. Tap the cover to open it, then use the sidebar to move through the Year, Monthly, Weekly, Daily and section pages. The colour, title and sections match your answers.</div>
+        <iframe class="preview-frame" title="Execute Your Brilliant Now — live planner preview" srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+
+<head>
+  <meta charset=&quot;UTF-8&quot;>
+  <meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+  <title>Execute Your Brilliant Now · iPad Preview</title>
+  <link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+  <link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
+  <link href=&quot;https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&quot; rel=&quot;stylesheet&quot;>
+  <style>
+    :root {
+      --blue: #2F6BFF;
+      --blue-ink: #1E3A8A;
+      --blue-deep: #16306E;
+      --blue-light: #4F86FF;
+      --blue-soft: #EAF1FF;
+      --blue-soft2: #F4F7FF;
+      --ink: #1E2333;
+      --muted: #8A92A6;
+      --muted2: #AEB5C6;
+      --line: #E7EBF3;
+      --line2: #EFF2F8;
+      --card: #FFFFFF;
+      --canvas: #F3F6FC;
+      --sidebar: #2F6BFF;
+      --ok: #27C29A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
+      background-image: radial-gradient(circle at 50% 22%, #ffffff 0%, #fbfcfe 55%, #f6f8fc 100%);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100vw;
+      height: 100vh
+    }
+
+    .float {
+      animation: float 7s ease-in-out infinite;
+      transform-origin: center
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-14px)
+      }
+    }
+
+    .device {
+      position: relative;
+      width: 536px;
+      height: 704px;
+      border-radius: 54px;
+      padding: 15px;
+      background: linear-gradient(150deg, #3a3d44 0%, #202227 36%, #34373d 64%, #17181c 100%);
+      box-shadow: 0 2px 2px rgba(255, 255, 255, .18) inset, 0 -2px 3px rgba(0, 0, 0, .5) inset, 0 50px 90px -30px rgba(31, 55, 120, .45), 0 30px 60px -25px rgba(20, 30, 60, .35), 0 8px 18px rgba(0, 0, 0, .10);
+      transition: width 0.3s, height 0.3s;
+    }
+
+    .device::before {
+      content: &quot;&quot;;
+      position: absolute;
+      inset: 6px;
+      border-radius: 48px;
+      background: linear-gradient(150deg, #56595f, #202227 40%, #101113 75%);
+      z-index: 0;
+    }
+
+    .device::after {
+      content: &quot;&quot;;
+      position: absolute;
+      inset: 0;
+      border-radius: 54px;
+      pointer-events: none;
+      z-index: 6;
+      background: linear-gradient(115deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, .08) 100%);
+    }
+
+    .screen {
+      position: relative;
+      z-index: 2;
+      width: 506px;
+      height: 674px;
+      border-radius: 38px;
+      overflow: hidden;
+      background: var(--canvas);
+      box-shadow: 0 0 0 2px #0b0c0e, 0 0 0 6px #2b2d33;
+      transition: width 0.3s, height 0.3s;
+    }
+
+    .cam {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0c0d10;
+      z-index: 5;
+      box-shadow: 0 0 0 2px #2a2c31, inset 0 0 3px #1b3a8a;
+    }
+
+    .cam::after {
+      content: &quot;&quot;;
+      position: absolute;
+      inset: 1.6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #3b6fd6, #0a1326)
+    }
+
+    .app {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      background: var(--canvas)
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .side {
+      width: 86px;
+      flex: 0 0 86px;
+      background: linear-gradient(185deg, #4F86FF 0%, var(--sidebar) 30%, #1E3A8A 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 8px 12px;
+      color: #fff;
+      position: relative;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    
+    .side::-webkit-scrollbar {
+      display: none;
+    }
+
+    .logo {
+      text-align: center;
+      line-height: 1;
+      margin-bottom: 18px
+    }
+
+    .logo b {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: .5px
+    }
+
+    .logo span {
+      display: block;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      opacity: .8;
+      margin-top: 3px
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+      align-items: center
+    }
+
+    .nav button {
+      width: 100%;
+      border: 0;
+      background: rgba(255, 255, 255, .12);
+      color: #fff;
+      border-radius: 13px;
+      padding: 9px 4px 7px;
+      font-family: inherit;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: .18s;
+    }
+
+    .nav button svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .nav button:hover {
+      background: rgba(255, 255, 255, .22)
+    }
+
+    .nav button.active {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, .16)
+    }
+
+    .side-foot {
+      margin-top: auto;
+      font-size: 7.5px;
+      opacity: .55;
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-align: center;
+      padding-top: 20px;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--canvas)
+    }
+
+    .topbar {
+      height: 0;
+      overflow: hidden;
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      padding: 0 14px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      transition: height .2s;
+    }
+
+    .topbar.show {
+      height: 42px
+    }
+
+    .months {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0
+    }
+
+    .months::-webkit-scrollbar {
+      display: none
+    }
+
+    .mtab {
+      flex: 0 0 auto;
+      border: 0;
+      background: #EEF1F7;
+      color: #69718a;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 9.5px;
+      letter-spacing: .4px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .mtab:hover {
+      background: #e2e8f6;
+      color: var(--blue)
+    }
+
+    .mtab.active {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(47, 107, 255, .35)
+    }
+
+    .head {
+      padding: 14px 18px 10px;
+      background: var(--canvas)
+    }
+
+    .head .ttl {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.4px;
+      color: var(--ink);
+      display: inline-block;
+      position: relative
+    }
+
+    .head .ttl::after {
+      content: &quot;&quot;;
+      position: absolute;
+      left: 0;
+      right: 30%;
+      bottom: -5px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--blue)
+    }
+
+    .head .sub {
+      margin-top: 11px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .row-between {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 18px 18px;
+      scrollbar-width: thin;
+      scrollbar-color: #cfd6e6 transparent
+    }
+
+    .content::-webkit-scrollbar {
+      width: 6px
+    }
+
+    .content::-webkit-scrollbar-thumb {
+      background: #d4dae8;
+      border-radius: 6px
+    }
+
+    .content::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    .foot {
+      height: 26px;
+      flex: 0 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      color: var(--muted2)
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px
+    }
+
+    .card+.card {
+      margin-top: 12px
+    }
+
+    .panel-h {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--blue);
+      margin-bottom: 9px;
+      text-transform: uppercase
+    }
+
+    .lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0
+    }
+
+    .ln {
+      height: 24px;
+      border-bottom: 1px solid var(--line2)
+    }
+
+    .cb {
+      width: 15px;
+      height: 15px;
+      border: 1.8px solid #C7CEDE;
+      border-radius: 5px;
+      flex: 0 0 auto;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: .12s;
+      background: #fff
+    }
+
+    .cb svg {
+      width: 9px;
+      height: 9px;
+      stroke: #fff;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0
+    }
+
+    .cb.on {
+      background: var(--blue);
+      border-color: var(--blue)
+    }
+
+    .cb.on svg {
+      opacity: 1
+    }
+
+    .cbrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line2);
+      font-size: 11.5px;
+      color: #4a5066;
+      font-weight: 600
+    }
+
+    .pagefade {
+      animation: fade .32s ease
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .btn-mini {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #5a6178;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 10px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .btn-mini:hover {
+      border-color: var(--blue);
+      color: var(--blue)
+    }
+
+    .badge {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 11px;
+      padding: 6px 11px;
+      text-align: center;
+      font-weight: 800;
+      line-height: 1
+    }
+
+    .badge b {
+      font-size: 16px;
+      display: block
+    }
+
+    .badge span {
+      font-size: 8px;
+      letter-spacing: 1.5px;
+      opacity: .85
+    }
+
+    .cover {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      border-radius: 38px;
+      overflow: hidden;
+      background: linear-gradient(150deg, var(--blue-deep) 0%, var(--blue-ink) 30%, var(--blue) 70%, var(--blue-light) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer
+    }
+
+    .cover .frame {
+      position: absolute;
+      inset: 20px;
+      border: 1.5px solid rgba(255, 255, 255, .55);
+      border-radius: 26px;
+      pointer-events: none
+    }
+
+    .cover .c1,
+    .cover .c2,
+    .cover .c3 {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .07)
+    }
+
+    .cover .c1 {
+      width: 330px;
+      height: 330px;
+      top: -90px;
+      right: -120px
+    }
+
+    .cover .c2 {
+      width: 230px;
+      height: 230px;
+      bottom: -70px;
+      left: -90px;
+      background: rgba(255, 255, 255, .05)
+    }
+
+    .cover .c3 {
+      width: 120px;
+      height: 120px;
+      top: 120px;
+      left: 40px;
+      background: rgba(255, 255, 255, .04)
+    }
+
+    .cover .eyebrow {
+      font-size: 11px;
+      letter-spacing: 5px;
+      font-weight: 700;
+      opacity: .85;
+      text-transform: uppercase;
+      z-index: 2
+    }
+
+    .cover h1 {
+      font-size: 104px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: .9;
+      margin: 14px 0 6px;
+      z-index: 2;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, .25)
+    }
+
+    .cover h2 {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      z-index: 2
+    }
+
+    .cover .rule {
+      width: 66px;
+      height: 4px;
+      background: #fff;
+      border-radius: 4px;
+      margin: 22px 0 26px;
+      opacity: .9;
+      z-index: 2
+    }
+
+    .cover .open {
+      z-index: 2;
+      background: #fff;
+      color: var(--blue);
+      border: 0;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .4px;
+      padding: 13px 26px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .22);
+      transition: .18s
+    }
+
+    .cover .open:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, .28)
+    }
+
+    .cover .open svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--blue);
+      stroke-width: 2.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .cover .yr {
+      position: absolute;
+      bottom: 30px;
+      font-size: 9px;
+      letter-spacing: 3px;
+      opacity: .7;
+      font-weight: 700;
+      z-index: 2
+    }
+
+    .idx-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .idx-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px;
+      cursor: pointer;
+      transition: .18s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .idx-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(47, 107, 255, .14)
+    }
+
+    .idx-card .num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1
+    }
+
+    .idx-card .t {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-top: 8px;
+      color: var(--ink)
+    }
+
+    .idx-card .s {
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+      line-height: 1.35
+    }
+
+    .idx-card .arr {
+      position: absolute;
+      right: 11px;
+      top: 13px;
+      color: var(--muted2);
+      font-weight: 800
+    }
+
+    .idx-card:hover .arr {
+      color: var(--blue)
+    }
+
+    .year-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px
+    }
+
+    .mini {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 10px;
+      cursor: pointer;
+      transition: .18s
+    }
+
+    .mini:hover {
+      border-color: var(--blue);
+      box-shadow: 0 8px 18px rgba(47, 107, 255, .13);
+      transform: translateY(-2px)
+    }
+
+    .mini h4 {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 7px;
+      letter-spacing: .3px
+    }
+
+    .mini table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    .mini th {
+      font-size: 7px;
+      color: var(--muted2);
+      font-weight: 700;
+      padding: 1px 0;
+      text-align: center
+    }
+
+    .mini td {
+      font-size: 8px;
+      color: #5a6178;
+      font-weight: 600;
+      text-align: center;
+      padding: 1.5px 0;
+      height: 13px
+    }
+
+    .mini td.we {
+      color: var(--blue);
+      font-weight: 700
+    }
+
+    .mini td.out {
+      color: #d3d8e4
+    }
+
+    .week-jump {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin: 2px 0 12px;
+      flex-wrap: wrap
+    }
+
+    .week-jump .lbl {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase
+    }
+
+    .wpill {
+      border: 0;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 10px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .wpill:hover {
+      background: var(--blue);
+      color: #fff
+    }
+
+    table.cal {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden
+    }
+
+    table.cal th {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      color: var(--muted);
+      padding: 9px 0;
+      background: #fafbfe;
+      border-bottom: 1px solid var(--line)
+    }
+
+    table.cal th.we {
+      color: var(--blue)
+    }
+
+    table.cal td {
+      height: 46px;
+      width: 14.28%;
+      vertical-align: top;
+      border-right: 1px solid var(--line2);
+      border-bottom: 1px solid var(--line2);
+      padding: 5px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #41475c;
+    }
+
+    table.cal td:last-child {
+      border-right: 0
+    }
+
+    table.cal td.we {
+      background: var(--blue-soft2)
+    }
+
+    table.cal td.we .dn {
+      color: var(--blue)
+    }
+
+    table.cal td.out .dn {
+      color: #cfd5e2
+    }
+
+    table.cal td.out {
+      background: #fcfdff
+    }
+
+    .dn {
+      font-size: 11px;
+      font-weight: 700
+    }
+
+    .focus .frow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line2);
+      font-size: 11px;
+      color: #4a5066;
+      font-weight: 600
+    }
+
+    .day-block {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      overflow: hidden;
+      margin-bottom: 9px
+    }
+
+    .day-block .dh {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      color: #fff;
+      cursor: pointer
+    }
+
+    .day-block .dh.wk {
+      background: linear-gradient(90deg, var(--blue-deep), var(--blue-ink))
+    }
+
+    .day-block .dh:not(.wk) {
+      background: linear-gradient(90deg, var(--blue), var(--blue-light))
+    }
+
+    .day-block .dh .wd {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .5px
+    }
+
+    .day-block .dh .dd {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: .9
+    }
+
+    .day-block .body {
+      padding: 7px 12px
+    }
+
+    .day-block .body .ln {
+      height: 20px
+    }
+
+    .sched-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--line2);
+      padding: 5px 0
+    }
+
+    .sched-row .h {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--muted);
+      width: 42px;
+      flex: 0 0 42px
+    }
+
+    .sched-row .l {
+      flex: 1;
+      height: 14px;
+      border-bottom: 1px dashed #e4e8f1
+    }
+
+    .pr-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line2)
+    }
+
+    .pr-row .n {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .pr-row .l {
+      flex: 1;
+      height: 14px;
+      border-bottom: 1px solid var(--line2)
+    }
+
+    .grat {
+      background: var(--blue-soft);
+      border: 1px solid #d8e4ff;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-top: 10px
+    }
+
+    .grat .gh {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: .6px;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 7px
+    }
+
+    .grat .ln {
+      height: 20px;
+      border-bottom: 1px solid #d3e0fb
+    }
+
+    .fld {
+      margin-bottom: 9px
+    }
+
+    .fld label {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 5px
+    }
+
+    .fld .box {
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fafbfe
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px
+    }
+
+    .pill-tabs {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 12px
+    }
+
+    .pill-tabs button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #5a6178;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 7px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .pill-tabs button.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 5px 12px rgba(47, 107, 255, .3)
+    }
+
+    .habit-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 11px
+    }
+
+    .habit-card h4 {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 9px
+    }
+
+    .hscroll {
+      overflow-x: auto;
+      scrollbar-width: thin
+    }
+
+    .hscroll::-webkit-scrollbar {
+      height: 5px
+    }
+
+    .hscroll::-webkit-scrollbar-thumb {
+      background: #d4dae8;
+      border-radius: 5px
+    }
+
+    table.habit {
+      border-collapse: collapse;
+      white-space: nowrap
+    }
+
+    table.habit th {
+      font-size: 7px;
+      color: var(--muted2);
+      font-weight: 700;
+      width: 14px;
+      text-align: center;
+      padding: 2px 0
+    }
+
+    table.habit th.lab,
+    table.habit td.lab {
+      position: sticky;
+      left: 0;
+      background: #fff;
+      text-align: left;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #4a5066;
+      padding-right: 9px;
+      min-width: 78px;
+      z-index: 1
+    }
+
+    table.habit td {
+      padding: 2px
+    }
+
+    table.habit .hc {
+      width: 14px;
+      height: 14px;
+      border: 1.4px solid #d2d9e8;
+      border-radius: 4px;
+      cursor: pointer
+    }
+
+    table.habit .hc.on {
+      background: var(--blue);
+      border-color: var(--blue)
+    }
+
+    .wk-day {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 9px;
+      overflow: hidden
+    }
+
+    .wk-day .h {
+      background: linear-gradient(90deg, var(--blue), var(--blue-light));
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      padding: 7px 12px
+    }
+
+    .wk-day .h.we {
+      background: linear-gradient(90deg, var(--blue-deep), var(--blue-ink))
+    }
+
+    .wk-day .b {
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .ex-row {
+      display: flex;
+      gap: 8px
+    }
+
+    .ex-row .ex {
+      flex: 1;
+      height: 24px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fafbfe
+    }
+
+    .ex-row .sr {
+      width: 70px;
+      flex: 0 0 70px;
+      height: 24px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fafbfe
+    }
+
+    table.pr {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    table.pr th {
+      font-size: 8px;
+      letter-spacing: .5px;
+      color: var(--muted);
+      font-weight: 800;
+      text-align: left;
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    table.pr td {
+      padding: 0;
+      border-bottom: 1px solid var(--line2)
+    }
+
+    table.pr td .c {
+      height: 26px
+    }
+
+    .meas-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line2)
+    }
+
+    .meas-row .ml {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4a5066;
+      flex: 1
+    }
+
+    .meas-row .mv {
+      width: 74px;
+      height: 24px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fafbfe
+    }
+  </style>
+</head>
+
+<body>
+  <div class=&quot;stage&quot;>
+    <div class=&quot;float&quot; id=&quot;floatWrap&quot;>
+      <div class=&quot;device&quot; id=&quot;device&quot;>
+        <div class=&quot;cam&quot;></div>
+        <div class=&quot;screen&quot;>
+          <div class=&quot;app&quot;>
+            <aside class=&quot;side&quot;>
+              <div class=&quot;logo&quot;><b></b><span>PLANNER</span></div>
+              <nav class=&quot;nav&quot; id=&quot;nav&quot;>
+                
+              <button data-nav=&quot;index&quot; onclick=&quot;goIndex()&quot;>
+                <svg viewBox=&quot;0 0 24 24&quot;><rect x=&quot;4&quot; y=&quot;4&quot; width=&quot;16&quot; height=&quot;16&quot; rx=&quot;2&quot;/><path d=&quot;M9 9h6M9 13h6M9 17h3&quot;/></svg>Index</button>
+              <button data-nav=&quot;year&quot; onclick=&quot;goYear()&quot;>
+                <svg viewBox=&quot;0 0 24 24&quot;><rect x=&quot;4&quot; y=&quot;5&quot; width=&quot;16&quot; height=&quot;15&quot; rx=&quot;2&quot;/><path d=&quot;M4 9h16M8 3v4M16 3v4&quot;/></svg>Year</button>
+              <button data-nav=&quot;goals&quot; onclick=&quot;goGoals()&quot;>
+                <svg viewBox=&quot;0 0 24 24&quot;><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8&quot;/><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;/></svg>Goals</button>
+              <button data-nav=&quot;projects&quot; onclick=&quot;goProjects(0)&quot;>
+                <svg viewBox=&quot;0 0 24 24&quot;><path d=&quot;M4 7h16v12H4zM9 7V5h6v2&quot;/></svg>Projects</button>
+              <button data-nav=&quot;habits&quot; onclick=&quot;goHabits(0)&quot;>
+                <svg viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l4 4L19 6&quot;/><path d=&quot;M5 19h14&quot;/></svg>Habits</button>
+              </nav>
+              <div class=&quot;side-foot&quot;></div>
+            </aside>
+            <div class=&quot;main&quot;>
+              <div class=&quot;topbar&quot; id=&quot;topbar&quot;>
+                <div class=&quot;months&quot; id=&quot;months&quot;></div>
+              </div>
+              <div class=&quot;head&quot; id=&quot;head&quot;></div>
+              <div class=&quot;content&quot; id=&quot;content&quot;></div>
+              <div class=&quot;foot&quot;><span>Execute Your Brilliant Now</span><span id=&quot;footR&quot;>Index</span></div>
+            </div>
+          </div>
+          <div class=&quot;cover&quot; id=&quot;cover&quot; onclick=&quot;goIndex()&quot;>
+            <span class=&quot;c1&quot;></span><span class=&quot;c2&quot;></span><span class=&quot;c3&quot;></span>
+            <div class=&quot;frame&quot;></div>
+            <div class=&quot;eyebrow&quot;>An evergreen planner for everyday life</div>
+            <h1>ONLINE</h1>
+            <h2>ONLINE BUSINESS / EN</h2>
+            <div class=&quot;rule&quot;></div>
+            <button class=&quot;open&quot; onclick=&quot;event.stopPropagation();goIndex()&quot;>Open Planner
+            <svg viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12h14M13 6l6 6-6 6&quot;/></svg></button>
+            <div class=&quot;yr&quot;>PLANNER · EVERGREEN EDITION</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const D=(y,m,d)=>new Date(Date.UTC(y,m,d));
+const addDays=(dt,n)=>new Date(dt.getTime()+n*864e5);
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ABBR=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const TAB=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const WDS=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+const DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
+const YR=2026;
+const FIRST_MON=D(2025,11,29);
+const mondayOf=dt=>{const j=dt.getUTCDay();return addDays(dt,-((j+6)%7));};
+const weekNo=mon=>Math.round((mon-FIRST_MON)/(7*864e5))+1;
+const cb=()=>'<span class=&quot;cb&quot; role=&quot;checkbox&quot;><svg viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L19 7&quot;/></svg></span>';
+const lines=n=>{let s='<div class=&quot;lines&quot;>';for(let i=0;i<n;i++)s+='<div class=&quot;ln&quot;></div>';return s+'</div>';};
+let state={page:'cover',month:0,weekStart:FIRST_MON,date:D(YR,0,1),quarter:0,project:0,wtab:'training'};
+const navEl=document.getElementById('nav');
+const topbar=document.getElementById('topbar');
+const monthsEl=document.getElementById('months');
+const head=document.getElementById('head');
+const content=document.getElementById('content');
+const footR=document.getElementById('footR');
+const cover=document.getElementById('cover');
+function buildMonths(){monthsEl.innerHTML=TAB.map((t,i)=>'<button class=&quot;mtab&quot; data-m=&quot;'+i+'&quot; onclick=&quot;openMonth('+i+')&quot;>'+t+'</button>').join('');}
+buildMonths();
+function setNav(key){[...navEl.children].forEach(b=>b.classList.toggle('active',b.dataset.nav===key));}
+function setMonthTabs(show,active){topbar.classList.toggle('show',show);[...monthsEl.children].forEach(b=>b.classList.toggle('active',+b.dataset.m===active));}
+function setHead(title,sub,right){head.innerHTML='<div class=&quot;row-between&quot;><div><div class=&quot;ttl&quot;>'+title+'</div></div>'+(right||'')+'</div>'+(sub?'<div class=&quot;sub&quot;>'+sub+'</div>':'');}
+function paint(html){content.innerHTML='<div class=&quot;pagefade&quot;>'+html+'</div>';content.scrollTop=0;}
+function goCover(){cover.classList.remove('hidden');}
+function goIndex(){
+  cover.classList.add('hidden');state.page='index';setNav('index');setMonthTabs(false,-1);footR.textContent='Index';
+  setHead('Index','Tap any card to jump straight there');
+  const cards=[[&quot;01&quot;,&quot;Year at a Glance&quot;,&quot;All 12 months in one view&quot;,&quot;goYear()&quot;],[&quot;02&quot;,&quot;Monthly Calendars&quot;,&quot;Plan month by month&quot;,&quot;openMonth(0)&quot;],[&quot;03&quot;,&quot;Weekly Spreads&quot;,&quot;Your 7 day game plan&quot;,&quot;openWeek(FIRST_MON)&quot;],[&quot;04&quot;,&quot;Daily Pages&quot;,&quot;Schedule, priorities & notes&quot;,&quot;openDay(D(YR,0,1))&quot;],[&quot;05&quot;,&quot;Goals & Vision&quot;,&quot;Set the direction for the year&quot;,&quot;goGoals()&quot;],[&quot;06&quot;,&quot;Project Planner&quot;,&quot;Brief, milestones & tasks&quot;,&quot;goProjects(0)&quot;],[&quot;07&quot;,&quot;Habit Tracker&quot;,&quot;Build streaks that stick&quot;,&quot;goHabits(0)&quot;]];
+  paint('<div class=&quot;idx-grid&quot;>'+cards.map(c=>'<div class=&quot;idx-card&quot; onclick=&quot;'+c[3]+'&quot;><span class=&quot;arr&quot;>›</span><div class=&quot;num&quot;>'+c[0]+'</div><div class=&quot;t&quot;>'+c[1]+'</div><div class=&quot;s&quot;>'+c[2]+'</div></div>').join('')+'</div>');
+}
+function miniMonth(m){
+  const first=D(YR,m,1),lead=(first.getUTCDay()+6)%7,dim=DIM[m];
+  let cells='';for(let i=0;i<lead;i++)cells+='<td class=&quot;out&quot;></td>';
+  for(let d=1;d<=dim;d++){const col=(lead+d-1)%7;const we=col>=5;cells+='<td class=&quot;'+(we?'we':'')+'&quot;>'+d+'</td>';}
+  const total=lead+dim;const trail=(7-total%7)%7;for(let i=0;i<trail;i++)cells+='<td class=&quot;out&quot;></td>';
+  let rows='';const arr=cells.match(/<td[\s\S]*?<\/td>/g);for(let i=0;i<arr.length;i+=7)rows+='<tr>'+arr.slice(i,i+7).join('')+'</tr>';
+  return '<div class=&quot;mini&quot; onclick=&quot;openMonth('+m+')&quot;><h4>'+MON[m]+'</h4><table><tr>'+WDS.map((w,i)=>'<th class=&quot;'+(i>=5?'we':'')+'&quot;>'+w[0]+'</th>').join('')+'</tr>'+rows+'</table></div>';
+}
+function goYear(){
+  cover.classList.add('hidden');state.page='year';setNav('year');setMonthTabs(true,-1);footR.textContent='Year at a Glance';
+  setHead(YR+' at a Glance','Tap a month to open it');
+  paint('<div class=&quot;year-grid&quot;>'+MON.map((_,m)=>miniMonth(m)).join('')+'</div>');
+}
+function weeksInMonth(m){
+  const first=D(YR,m,1),last=D(YR,m,DIM[m]);let mon=mondayOf(first),out=[];
+  while(mon<=last){out.push(new Date(mon));mon=addDays(mon,7);}return out;
+}
+function openMonth(m){
+  cover.classList.add('hidden');state.page='monthly';state.month=m;setNav('year');setMonthTabs(true,m);
+  footR.textContent='Monthly | '+MON[m];
+  setHead(MON[m]+' '+YR,'Plan the month, then jump into a week');
+  const first=D(YR,m,1),lead=(first.getUTCDay()+6)%7,dim=DIM[m];
+  let cells='';
+  const prevDim=DIM[(m+11)%12];
+  for(let i=0;i<lead;i++){const d=prevDim-lead+1+i;cells+='<td class=&quot;out&quot;><span class=&quot;dn&quot;>'+d+'</span></td>';}
+  for(let d=1;d<=dim;d++){const col=(lead+d-1)%7;cells+='<td class=&quot;'+(col>=5?'we':'')+'&quot;><span class=&quot;dn&quot;>'+d+'</span></td>';}
+  let total=lead+dim,trail=(7-total%7)%7;
+  for(let i=1;i<=trail;i++){cells+='<td class=&quot;out&quot;><span class=&quot;dn&quot;>'+i+'</span></td>';}
+  const arr=cells.match(/<td[\s\S]*?<\/td>/g);let rows='';for(let i=0;i<arr.length;i+=7)rows+='<tr>'+arr.slice(i,i+7).join('')+'</tr>';
+  const wk=weeksInMonth(m);
+  const jump='<div class=&quot;week-jump&quot;><span class=&quot;lbl&quot;>Jump to week</span>'+wk.map((mon,i)=>'<button class=&quot;wpill&quot; onclick=&quot;openWeek(new Date('+mon.getTime()+'))&quot;>W'+(i+1)+'</button>').join('')+'</div>';
+  const cal='<table class=&quot;cal&quot;><tr>'+WDS.map((w,i)=>'<th class=&quot;'+(i>=5?'we':'')+'&quot;>'+w+'</th>').join('')+'</tr>'+rows+'</table>';
+  const focus='<div class=&quot;card focus&quot; style=&quot;margin-top:12px&quot;><div class=&quot;panel-h&quot;>Monthly Focus</div><div class=&quot;fld&quot;><label>Intention</label><div class=&quot;box&quot;></div></div><label style=&quot;display:block;font-size:8.5px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin:4px 0 2px&quot;>Top 3 Goals</label>'+[1,2,3].map(()=>'<div class=&quot;frow&quot;>'+cb()+'<span style=&quot;flex:1;border-bottom:1px solid var(--line2);height:14px&quot;></span></div>').join('')+'<div class=&quot;fld&quot; style=&quot;margin-top:10px&quot;><label>Key Dates</label>'+lines(2)+'</div><div class=&quot;fld&quot;><label>Reflection</label>'+lines(2)+'</div></div>';
+  paint(jump+cal+focus);
+}
+function openWeek(monday){
+  cover.classList.add('hidden');state.page='weekly';state.weekStart=monday;setNav('year');
+  const mid=addDays(monday,3);setMonthTabs(true,mid.getUTCMonth());
+  const n=weekNo(monday);footR.textContent='Weekly | Week '+n;
+  const end=addDays(monday,6);
+  const range=ABBR[monday.getUTCMonth()]+' '+monday.getUTCDate()+' - '+ABBR[end.getUTCMonth()]+' '+end.getUTCDate();
+  const right='<div style=&quot;display:flex;gap:6px&quot;><button class=&quot;btn-mini&quot; onclick=&quot;openWeek(addDays(state.weekStart,-7))&quot;>‹ Prev</button><button class=&quot;btn-mini&quot; onclick=&quot;openWeek(addDays(state.weekStart,7))&quot;>Next ›</button></div>';
+  setHead('Week '+n,range,right);
+  let days='';
+  for(let i=0;i<7;i++){const dt=addDays(monday,i);const we=i>=5;
+    days+='<div class=&quot;day-block&quot;><div class=&quot;dh '+(we?'wk':'')+'&quot; onclick=&quot;openDay(new Date('+dt.getTime()+'))&quot;><span class=&quot;wd&quot;>'+WDS[i]+'</span><span class=&quot;dd&quot;>'+dt.getUTCDate()+' '+ABBR[dt.getUTCMonth()]+'</span></div><div class=&quot;body&quot;>'+lines(2)+'</div></div>';}
+  const bottom='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Weekly Priorities</div>'+[1,2,3,4,5].map(()=>'<div class=&quot;cbrow&quot;>'+cb()+'<span style=&quot;flex:1;border-bottom:1px solid var(--line2);height:14px&quot;></span></div>').join('')+'</div><div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Notes & Ideas</div>'+lines(3)+'</div><div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Reflection</div>'+lines(3)+'</div>';
+  paint(days+bottom);
+}
+function openDay(dt){
+  cover.classList.add('hidden');state.page='daily';state.date=dt;setNav('year');setMonthTabs(true,dt.getUTCMonth());
+  footR.textContent='Daily | '+ABBR[dt.getUTCMonth()]+' '+String(dt.getUTCDate()).padStart(2,'0');
+  const wd=WD[(dt.getUTCDay()+6)%7];
+  const right='<div style=&quot;display:flex;gap:5px;align-items:center&quot;><button class=&quot;btn-mini&quot; onclick=&quot;openDay(addDays(state.date,-1))&quot;>‹</button><button class=&quot;btn-mini&quot; onclick=&quot;openDay(addDays(state.date,1))&quot;>›</button><button class=&quot;btn-mini&quot; onclick=&quot;openWeek(mondayOf(state.date))&quot;>Week</button><button class=&quot;btn-mini&quot; onclick=&quot;openMonth(state.date.getUTCMonth())&quot;>Month</button><div class=&quot;badge&quot;><b>'+dt.getUTCDate()+'</b><span>'+TAB[dt.getUTCMonth()]+'</span></div></div>';
+  setHead(wd,MON[dt.getUTCMonth()]+' '+dt.getUTCDate()+', '+YR,right);
+  let sched='';for(let h=6;h<=22;h++){const lab=h<12?h+' AM':(h===12?'12 PM':(h-12)+' PM');
+    sched+='<div class=&quot;sched-row&quot;><span class=&quot;h&quot;>'+lab+'</span><span class=&quot;l&quot;></span></div>';}
+  const schedule='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Schedule</div>'+sched+'</div>';
+  const pri='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Top 3 Priorities</div>'+[1,2,3].map(i=>'<div class=&quot;pr-row&quot;><span class=&quot;n&quot;>'+i+'</span><span class=&quot;l&quot;></span></div>').join('')+'<div class=&quot;panel-h&quot; style=&quot;margin-top:12px&quot;>Tasks</div>'+Array.from({length:11}).map(()=>'<div class=&quot;cbrow&quot;>'+cb()+'<span style=&quot;flex:1;border-bottom:1px solid var(--line2);height:14px&quot;></span></div>').join('')+'</div>';
+  const notes='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Notes</div>'+lines(5)+'<div class=&quot;grat&quot;><div class=&quot;gh&quot;>Today I\u2019m grateful for</div><div class=&quot;ln&quot;></div><div class=&quot;ln&quot;></div></div></div>';
+  paint(schedule+pri+notes);
+}
+function goGoals(){
+  cover.classList.add('hidden');state.page='goals';setNav('goals');setMonthTabs(false,-1);footR.textContent='Goals & Vision';
+  setHead('Goals & Vision','Your direction for '+YR);
+  paint('<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Vision</div><div class=&quot;sub&quot; style=&quot;margin:0 0 8px;color:var(--muted2)&quot;>What does a great year look like?</div>'+lines(4)+'</div><div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Top 5 Goals</div>'+[1,2,3,4,5].map(i=>'<div class=&quot;pr-row&quot;><span class=&quot;n&quot;>'+i+'</span><span class=&quot;l&quot;></span></div>').join('')+'</div><div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Why It Matters</div><div class=&quot;sub&quot; style=&quot;margin:0 0 8px;color:var(--muted2)&quot;>Your deeper reason and motivation</div>'+lines(3)+'</div><div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Success Looks Like</div>'+lines(3)+'</div>');
+}
+function goHabits(q){
+  cover.classList.add('hidden');state.page='habits';state.quarter=q;setNav('habits');setMonthTabs(false,-1);
+  footR.textContent='Habit Tracker | Q'+(q+1);
+  setHead('Habit Tracker','Tick a box each day you show up');
+  const habits=['Drink water','Read 20 min','Move body','Sleep by 11','Deep work','No phone AM'];
+  const tabs='<div class=&quot;pill-tabs&quot;>'+[0,1,2,3].map(i=>'<button class=&quot;'+(i===q?'active':'')+'&quot; onclick=&quot;goHabits('+i+')&quot;>Q'+(i+1)+'</button>').join('')+'</div>';
+  let cards='';
+  for(let mi=q*3;mi<q*3+3;mi++){
+    const dim=DIM[mi];
+    let hd='<th class=&quot;lab&quot;>Habit</th>';for(let d=1;d<=dim;d++)hd+='<th>'+d+'</th>';
+    let body='';for(const h of habits){body+='<tr><td class=&quot;lab&quot;>'+h+'</td>';for(let d=0;d<dim;d++)body+='<td><div class=&quot;hc&quot;></div></td>';body+='</tr>';}
+    cards+='<div class=&quot;habit-card&quot;><h4>'+MON[mi]+'</h4><div class=&quot;hscroll&quot;><table class=&quot;habit&quot;><tr>'+hd+'</tr>'+body+'</table></div></div>';
+  }
+  paint(tabs+cards);
+}
+function goProjects(p){
+  cover.classList.add('hidden');state.page='projects';state.project=p;setNav('projects');setMonthTabs(false,-1);
+  footR.textContent='Project Planner | Project '+(p+1);
+  setHead('Project Planner','Brief, milestones and tasks');
+  const tabs='<div class=&quot;pill-tabs&quot;>'+[0,1].map(i=>'<button class=&quot;'+(i===p?'active':'')+'&quot; onclick=&quot;goProjects('+i+')&quot;>Project '+(i+1)+'</button>').join('')+'</div>';
+  const top='<div class=&quot;card&quot;><div class=&quot;fld&quot;><label>Project Name</label><div class=&quot;box&quot;></div></div><div class=&quot;grid2&quot;><div class=&quot;fld&quot;><label>Start</label><div class=&quot;box&quot;></div></div><div class=&quot;fld&quot;><label>Due</label><div class=&quot;box&quot;></div></div></div><div class=&quot;fld&quot; style=&quot;margin-bottom:0&quot;><label>Status</label><div class=&quot;box&quot;></div></div></div>';
+  const brief='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Brief & Objective</div>'+lines(3)+'</div>';
+  const miles='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Milestones</div>'+[1,2,3,4].map(()=>'<div class=&quot;cbrow&quot;>'+cb()+'<span style=&quot;flex:1;border-bottom:1px solid var(--line2);height:14px&quot;></span><span style=&quot;width:54px;border-bottom:1px solid var(--line2);height:14px&quot;></span></div>').join('')+'</div>';
+  const tasks='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Task List</div>'+Array.from({length:6}).map(()=>'<div class=&quot;cbrow&quot;>'+cb()+'<span style=&quot;flex:1;border-bottom:1px solid var(--line2);height:14px&quot;></span></div>').join('')+'</div>';
+  const notes='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Notes</div>'+lines(3)+'</div>';
+  paint(tabs+top+brief+miles+tasks+notes);
+}
+function goWorkout(tab){
+  cover.classList.add('hidden');state.page='workout';state.wtab=tab;setNav('workout');setMonthTabs(false,-1);
+  footR.textContent='Workout Log | '+(tab==='training'?'Training':'Progress');
+  setHead('Workout Log',tab==='training'?'Your weekly training grid':'Measurements, PRs & momentum');
+  const tabs='<div class=&quot;pill-tabs&quot;><button class=&quot;'+(tab==='training'?'active':'')+'&quot; onclick=&quot;goWorkout(\'training\')&quot;>Training</button><button class=&quot;'+(tab==='progress'?'active':'')+'&quot; onclick=&quot;goWorkout(\'progress\')&quot;>Progress</button></div>';
+  if(tab==='training'){
+    const focus='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>This Week\u2019s Training Focus</div>'+lines(1)+'</div>';
+    let days='';for(let i=0;i<7;i++){const we=i>=5;
+      days+='<div class=&quot;wk-day&quot;><div class=&quot;h '+(we?'we':'')+'&quot;>'+WDS[i]+'</div><div class=&quot;b&quot;>'+[1,2,3].map(()=>'<div class=&quot;ex-row&quot;><div class=&quot;ex&quot;></div><div class=&quot;sr&quot;></div></div>').join('')+'</div></div>';}
+    paint(tabs+focus+'<div style=&quot;display:flex;justify-content:space-between;margin:2px 2px 7px&quot;><span style=&quot;font-size:8.5px;font-weight:800;letter-spacing:1px;color:var(--muted)&quot;>EXERCISE</span><span style=&quot;font-size:8.5px;font-weight:800;letter-spacing:1px;color:var(--muted);padding-right:6px&quot;>SETS x REPS</span></div>'+days);
+  }else{
+    const meas=['Bodyweight','Chest','Waist','Hips','Arms','Thighs','Resting HR','Sleep avg'];
+    const m='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Measurements</div>'+meas.map(x=>'<div class=&quot;meas-row&quot;><span class=&quot;ml&quot;>'+x+'</span><span class=&quot;mv&quot;></span></div>').join('')+'</div>';
+    const pr='<div class=&quot;card&quot;><div class=&quot;panel-h&quot;>Strength & PR Log</div><table class=&quot;pr&quot;><tr><th>Date</th><th>Exercise</th><th>Weight</th><th>Reps</th></tr>'+Array.from({length:7}).map(()=>'<tr><td><div class=&quot;c&quot;></div></td><td><div class=&quot;c&quot;></div></td><td><div class=&quot;c&quot;></div></td><td><div class=&quot;c&quot;></div></td></tr>').join('')+'</table></div>';
+    paint(tabs+m+pr);
+  }
+}
+content.addEventListener('click',e=>{
+  const c=e.target.closest('.cb');if(c){c.classList.toggle('on');return;}
+  const h=e.target.closest('.hc');if(h){h.classList.toggle('on');}
+});
+function fit(){
+  const dev=document.getElementById('device');
+  const pad=40;
+  const s=Math.min((window.innerHeight-pad)/dev.offsetHeight,(window.innerWidth-pad)/dev.offsetWidth,1.18);
+  document.getElementById('floatWrap').style.transform='scale('+s+')';
+}
+window.addEventListener('resize',fit);
+window.addEventListener('load',fit);
+fit();
+  </script>
+</body>
+
+</html>
+"></iframe>
+      </section>
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="pane" id="pane-dashboard">
+        <h2>🏠 Main Dashboard</h2>
+        <div class="sub">Your business at a glance, plus a live revenue estimator.</div>
+
+        <div class="card tint">
+          <h3>Your Business Summary</h3>
+          <p style="font-size:13px;font-weight:600;line-height:1.7">
+            You are launching <b>“Execute Your Brilliant Now”</b> — an <b>undated (evergreen) digital planner</b> in <b>portrait, print-friendly</b> format with a clean white base and a <b>blue accent</b>, built for <b>online business owners and entrepreneurs</b>. Core sections: <b>Goals &amp; Vision, Content Calendar, Project Planner, Notes &amp; Ideas, Finance Tracker</b> and a <b>Habit Tracker</b>. Because it is undated, one build sells year after year with zero re-work. You will sell it on <b>Payhip</b> and drive buyers with <b>Meta/Facebook Ads, Google Ads and TikTok short-form video</b>.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Revenue Estimator</h3>
+          <div class="dash-grid">
+            <div class="fld">
+              <label>Planned price of first digital product ($)</label>
+              <input type="number" id="inPrice" value="27" min="0" step="1">
+            </div>
+            <div class="fld">
+              <label>Estimated daily traffic (visitors)</label>
+              <input type="number" id="inTraffic" value="100" min="0" step="10">
+            </div>
+          </div>
+          <div class="big-rev">
+            <div class="brl">Estimated Monthly Revenue @ 2% conversion</div>
+            <div class="brn" id="revOut">$1,620</div>
+            <div class="brs" id="revFormula">100 visitors/day × 2% × $27 × 30 days</div>
+          </div>
+          <h3 style="margin-top:6px">What conversion rate changes</h3>
+          <div class="chart" id="chart">
+            <div class="col"><div class="bv" id="bv1">$810</div><div class="bar" id="bar1"></div></div>
+            <div class="col mid"><div class="bv" id="bv2">$1,620</div><div class="bar" id="bar2"></div></div>
+            <div class="col"><div class="bv" id="bv3">$2,430</div><div class="bar" id="bar3"></div></div>
+          </div>
+          <div class="chart-x"><span>1% conversion</span><span>2% conversion (default)</span><span>3% conversion</span></div>
+          <div class="stat-row">
+            <div class="stat"><b id="stSales">60</b><span>Sales / month @ 2%</span></div>
+            <div class="stat"><b id="stDaily">$54</b><span>Revenue / day @ 2%</span></div>
+            <div class="stat"><b id="stYear">$19,440</b><span>Revenue / year @ 2%</span></div>
+          </div>
+          <p class="vnote">Formula: Traffic × Conversion Rate × Price × 30. A 2% conversion rate is a typical average for a warm digital-product funnel; your actual results will vary with offer, pricing and traffic quality.</p>
+        </div>
+      </section>
+
+      <!-- ===== TITLES ===== -->
+      <section class="pane" id="pane-titles">
+        <h2>1. 10 Digital Product Titles</h2>
+        <div class="sub">Ranked best → least by estimated Google monthly search demand for each title’s core keyword. Tap any title to see its estimated monthly searches.</div>
+        <div id="titlesList"></div>
+        <p class="vnote">Estimates are approximate US monthly search volumes for the core keyword each title targets (illustrative, in line with typical keyword-planner ranges). Verify current numbers in Google Keyword Planner before committing to a final title.</p>
+      </section>
+
+      <!-- ===== COMPETITORS ===== -->
+      <section class="pane" id="pane-competitors">
+        <h2>2. 10 Competitors (not big, well-known brands)</h2>
+        <div class="sub">Small, independent sellers of digital business planners for entrepreneurs — study their listings, pricing and reviews. Every card links directly to their storefront.</div>
+        <div id="compList"></div>
+      </section>
+
+      <!-- ===== DOMAINS ===== -->
+      <section class="pane" id="pane-domains">
+        <h2>3. 10 Domains/brand names to Choose From</h2>
+        <div class="sub">Brandable names that match “Execute Your Brilliant Now.” Check live availability before buying.</div>
+        <div class="card" id="domList"></div>
+        <p class="vnote">Availability changes daily — verify on your registrar (e.g., Hostinger) before purchase.</p>
+      </section>
+
+      <!-- ===== BLOGS ===== -->
+      <section class="pane" id="pane-blogs">
+        <h2>4. 10 Blog Ideas (for initial blog postings)</h2>
+        <div class="sub">Ranked best → least by estimated Google monthly search demand for each post’s target keyword. Tap any idea to see its estimated monthly searches.</div>
+        <div id="blogsList"></div>
+        <p class="vnote">Estimates are approximate US monthly search volumes for each post’s target keyword (illustrative). Confirm in Google Keyword Planner and target one primary keyword per post.</p>
+      </section>
+
+      <!-- ===== CHECKLIST ===== -->
+      <section class="pane" id="pane-checklist">
+        <h2>5. Step-by-Step Checklist</h2>
+        <div class="sub">Tap each step to check it off as you go — from idea to first paid sale.</div>
+        <div class="card" id="chkList"></div>
+      </section>
+
+      <!-- ===== RESOURCES ===== -->
+      <section class="pane" id="pane-resources">
+        <h2>6. Resources</h2>
+        <div class="sub">Build instructions and copy-paste AI prompts tailored to your answers (Digital Planner · Payhip · Meta / Google / TikTok traffic).</div>
+
+        <div class="card">
+          <h3>🛠 Hostinger Horizons — Build Your Planner Website (~700-character prompt)</h3>
+          <p style="font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px;line-height:1.6">Because your product is a <b>Digital Planner</b>, use this prompt in <a href="https://bit.ly/3H4W2BF" target="_blank" rel="noopener" style="color:var(--orange);font-weight:800">Hostinger Horizons</a> to generate a fully responsive, mobile-first website for it:</p>
+          <div class="prompt-box" id="promptHorizons">Build a mobile-first, fully responsive website for "Execute Your Brilliant Now" — an undated digital planner for online business owners and entrepreneurs. Pages: Home (hero with iPad planner mockup + "Buy on Payhip" button), Features (Goals &amp; Vision, Content Calendar, Project Planner, Finance Tracker, Habit Tracker, Notes &amp; Ideas), Preview gallery, FAQ, Blog, Contact. Onboarding strip: Buy → Download → Import into GoodNotes/Notability in 3 steps. Style: clean white base, royal blue #2F6BFF accents, Manrope font, rounded cards, soft shadows, generous white space. Sticky header, Kit email signup form, footer links. Add a Google Analytics snippet placeholder and SEO meta targeting "undated business planner".</div>
+          <button class="copy-btn" data-copy="promptHorizons">📋 Copy prompt to clipboard</button>
+        </div>
+
+        <div class="card">
+          <h3>🚀 Hostinger AI Website Builder — High-Converting Landing Page (~500-character prompt)</h3>
+          <p style="font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px;line-height:1.6">Your Meta, Google and TikTok ads need one focused page to land on. Paste this into the <a href="https://bit.ly/3H4W2BF" target="_blank" rel="noopener" style="color:var(--orange);font-weight:800">Hostinger AI Website Builder</a> — it can build a site from a simple paragraph:</p>
+          <div class="prompt-box" id="promptLanding">Create a high-converting one-page landing site for "Execute Your Brilliant Now", an undated digital planner for online entrepreneurs sold on Payhip. Hero: bold headline, iPad mockup, blue #2F6BFF buttons on a white background. Sections: key benefits (plan content, projects, finances and habits in one place), three short testimonials, planner preview images, FAQ, and a final call to action linking to Payhip checkout. Add an email opt-in offering free sample pages. Keep it fast, minimal and mobile-first.</div>
+          <button class="copy-btn" data-copy="promptLanding">📋 Copy prompt to clipboard</button>
+        </div>
+
+        <div class="card">
+          <h3>🔗 Launch &amp; Traffic Toolkit</h3>
+          <ul class="res-links">
+            <li><a href="https://payhip.com" target="_blank" rel="noopener">Payhip</a> — your storefront: instant delivery, coupons, affiliates and EU VAT handled for you.</li>
+            <li><a href="https://bit.ly/3H4W2BF" target="_blank" rel="noopener">Hostinger (Horizons + AI Website Builder)</a> — build the planner website and ad landing page from the prompts above.</li>
+            <li><a href="https://www.canva.com" target="_blank" rel="noopener">Canva</a> — design the planner pages in portrait (print-friendly) with your blue accent, then export a hyperlinked PDF.</li>
+            <li><a href="https://www.goodnotes.com" target="_blank" rel="noopener">GoodNotes</a> — the app most buyers use; test every hyperlink of your planner here before launch.</li>
+            <li><a href="https://kit.com" target="_blank" rel="noopener">Kit</a> — email marketing: deliver a free sample-pages lead magnet and run the launch sequence.</li>
+            <li><a href="https://www.facebook.com/business/ads" target="_blank" rel="noopener">Meta Ads Manager</a> — retarget landing-page visitors with planner preview video ads.</li>
+            <li><a href="https://ads.google.com" target="_blank" rel="noopener">Google Ads</a> — bid on buyer-intent searches like “undated business planner”.</li>
+            <li><a href="https://www.tiktok.com/business" target="_blank" rel="noopener">TikTok for Business</a> — short-form “plan with me” videos convert well for planner products; boost the winners.</li>
+            <li><a href="https://ads.google.com/home/tools/keyword-planner/" target="_blank" rel="noopener">Google Keyword Planner</a> — verify the search-volume estimates shown in the Titles and Blog tabs.</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<footer class="bp-foot">
+  <span>Execute Your Brilliant Now · Digital Planner Business Blueprint</span>
+  <span>Undated · Evergreen · Payhip · Meta / Google / TikTok</span>
+</footer>
+
+<script>
+/* ---------------- TAB LOGIC (click to open/close) ---------------- */
+var tabButtons = document.querySelectorAll('nav.tabs button.tab');
+var panes = document.querySelectorAll('.pane');
+function openPane(name){
+  panes.forEach(function(p){ p.classList.toggle('open', p.id === 'pane-'+name); });
+  tabButtons.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-pane') === name); });
+}
+tabButtons.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var name = btn.getAttribute('data-pane');
+    if(btn.classList.contains('active') && name !== 'dashboard'){
+      openPane('dashboard'); /* clicking an open tab closes it back to the dashboard */
+    } else {
+      openPane(name);
+    }
+    if(window.innerWidth <= 820){
+      document.querySelector('main.panel').scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+openPane('preview'); /* Planner Preview is the default tab on load */
+
+/* ---------------- DASHBOARD CALCULATOR ---------------- */
+var inPrice = document.getElementById('inPrice');
+var inTraffic = document.getElementById('inTraffic');
+function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function recalc(){
+  var price = parseFloat(inPrice.value) || 0;
+  var traffic = parseFloat(inTraffic.value) || 0;
+  var r1 = traffic * 0.01 * price * 30;
+  var r2 = traffic * 0.02 * price * 30;
+  var r3 = traffic * 0.03 * price * 30;
+  document.getElementById('revOut').textContent = fmt(r2);
+  document.getElementById('revFormula').textContent =
+    traffic.toLocaleString('en-US') + ' visitors/day × 2% × $' + price.toLocaleString('en-US') + ' × 30 days';
+  document.getElementById('bv1').textContent = fmt(r1);
+  document.getElementById('bv2').textContent = fmt(r2);
+  document.getElementById('bv3').textContent = fmt(r3);
+  var max = Math.max(r3, 1);
+  document.getElementById('bar1').style.height = Math.max(4, r1/max*150) + 'px';
+  document.getElementById('bar2').style.height = Math.max(4, r2/max*150) + 'px';
+  document.getElementById('bar3').style.height = Math.max(4, r3/max*150) + 'px';
+  document.getElementById('stSales').textContent = Math.round(traffic*0.02*30).toLocaleString('en-US');
+  document.getElementById('stDaily').textContent = fmt(r2/30);
+  document.getElementById('stYear').textContent = fmt(r2*12);
+}
+inPrice.addEventListener('input', recalc);
+inTraffic.addEventListener('input', recalc);
+recalc();
+
+/* ---------------- RANKED LISTS ---------------- */
+var TITLES = [
+  {t:'Execute Your Brilliant Now: The Undated Small Business Planner', kw:'small business planner', v:9900},
+  {t:'The Entrepreneur’s Everything Planner (Undated Edition)', kw:'business planner for entrepreneurs', v:5400},
+  {t:'Execute Now: Digital Business Planner for GoodNotes &amp; iPad', kw:'digital business planner', v:4400},
+  {t:'The Online Business Command Center Planner', kw:'online business planner', v:2900},
+  {t:'Content-to-Cash: Content Calendar &amp; Business Planner', kw:'content calendar planner', v:2400},
+  {t:'The Daily CEO: Entrepreneur Daily Planner', kw:'entrepreneur daily planner', v:1900},
+  {t:'Evergreen Empire: The Undated Business Planner', kw:'undated business planner', v:1300},
+  {t:'The Solopreneur Operating System Planner', kw:'solopreneur planner', v:880},
+  {t:'Side Hustle to CEO: The Growth Planner', kw:'side hustle planner', v:720},
+  {t:'The 90-Day Launch Planner for Online Business', kw:'launch planner online business', v:480}
+];
+var BLOGS = [
+  {t:'How to Start an Online Business with No Money (Step by Step)', kw:'how to start an online business', v:27100},
+  {t:'What to Sell on Payhip: 15 Digital Product Ideas That Actually Sell', kw:'digital product ideas', v:8100},
+  {t:'How to Make a Digital Planner to Sell (Canva Tutorial)', kw:'how to make a digital planner', v:5400},
+  {t:'How to Sell Digital Products: A Beginner’s Roadmap', kw:'sell digital products', v:4400},
+  {t:'Free Content Calendar Template: Plan 30 Days of Posts in 1 Hour', kw:'content calendar template', v:3600},
+  {t:'25 Habit Tracker Ideas for Busy Entrepreneurs', kw:'habit tracker ideas', v:2900},
+  {t:'Payhip vs Gumroad: Which Is Better for Selling Planners?', kw:'payhip vs gumroad', v:1600},
+  {t:'How to Use a Digital Planner on iPad (GoodNotes Walkthrough)', kw:'how to use a digital planner', v:1300},
+  {t:'TikTok Marketing for Digital Products: 30-Day Playbook', kw:'tiktok marketing strategy', v:1000},
+  {t:'Undated vs Dated Planners: Which Should Entrepreneurs Buy?', kw:'undated planner', v:880}
+];
+function renderRanked(listId, data){
+  var el = document.getElementById(listId);
+  var max = data[0].v;
+  var html = '';
+  data.forEach(function(item, i){
+    var pct = Math.max(6, Math.round(item.v / max * 100));
+    html += '<div class="rank-item' + (i < 3 ? ' top3' : '') + '">' +
+      '<div class="rh"><span class="rn">' + (i+1) + '</span><span class="rt">' + item.t + '</span><span class="rc">›</span></div>' +
+      '<div class="rd"><div class="vol">' +
+        '<span class="vnum">~' + item.v.toLocaleString('en-US') + '</span>' +
+        '<span class="vlab">est. monthly Google searches</span>' +
+        '<span class="vbar"><i style="width:' + pct + '%"></i></span>' +
+      '</div>' +
+      '<div class="vnote">Target keyword: “' + item.kw + '”. Higher search volume signals more organic demand — but always balance it against competition when you pick your final ' + (listId === 'titlesList' ? 'product title' : 'blog title') + '.</div>' +
+      '</div></div>';
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('.rh').forEach(function(h){
+    h.addEventListener('click', function(){ h.parentElement.classList.toggle('open'); });
+  });
+}
+renderRanked('titlesList', TITLES);
+renderRanked('blogsList', BLOGS);
+
+/* ---------------- COMPETITORS ---------------- */
+var COMPS = [
+  {n:'Bloom Solopreneur', u:'https://bloomsolopreneur.com', d:'Independent creator behind a hyperlinked, undated small-business digital planner (goals, content, sales trackers) — the closest model to your product.'},
+  {n:'Templatables', u:'https://www.etsy.com/shop/Templatables', d:'Small Etsy studio selling a 300+ page undated digital small business planner for GoodNotes with finance, social media and order trackers.'},
+  {n:'Priori Digital Studio', u:'https://www.etsy.com/shop/PrioriDigitalStudio', d:'Boutique Etsy shop focused on digital planners for entrepreneurs and productivity templates.'},
+  {n:'Lets Plan Planners', u:'https://www.etsy.com/shop/LetsPlanPlanners', d:'Indie planner shop selling digital and printable planners aimed at business owners and side hustlers.'},
+  {n:'The Mogul Project', u:'https://www.etsy.com/shop/TheMogulProject', d:'Small seller of entrepreneur-focused digital planners and business organisers.'},
+  {n:'By the Brook Design', u:'https://www.etsy.com/shop/BytheBrookDesign', d:'Independent design shop offering digital planners and templates for online business owners.'},
+  {n:'Holley Design Co', u:'https://www.etsy.com/shop/HolleyDesignCo', d:'Boutique digital-download shop with planners and productivity templates for entrepreneurs.'},
+  {n:'Amma Rose Designs', u:'https://www.etsy.com/shop/AmmaRoseDesigns', d:'Indie shop selling business planners and workbook-style digital products for small business owners.'},
+  {n:'Canva Template Lab', u:'https://www.etsy.com/shop/CanvaTemplateLab', d:'Small studio selling editable Canva planner and business templates — a pricing and bundling benchmark.'},
+  {n:'Serenatas Journey', u:'https://www.etsy.com/shop/SerenatasJourney', d:'Independent seller of entrepreneur planners and goal-setting digital downloads.'}
+];
+(function(){
+  var html = '';
+  COMPS.forEach(function(c, i){
+    html += '<div class="comp"><span class="rn">' + (i+1) + '</span><div class="cb2">' +
+      '<div class="cn">' + c.n + '</div><div class="cd">' + c.d + '</div>' +
+      '<a class="visit" href="' + c.u + '" target="_blank" rel="noopener">Visit store ↗</a>' +
+      '</div></div>';
+  });
+  document.getElementById('compList').innerHTML = html;
+})();
+
+/* ---------------- DOMAINS ---------------- */
+var DOMS = [
+  ['executeyourbrilliantnow.com','Exact brand match'],
+  ['brilliantnowplanner.com','Brand + product keyword'],
+  ['executenowstudio.com','Short, studio feel'],
+  ['thebrilliantplanner.co','Memorable + product'],
+  ['plannedbrilliance.com','Playful brand twist'],
+  ['brilliantnowco.com','Clean company-style'],
+  ['executeplanner.com','Action + product'],
+  ['nowplannerstudio.com','Evergreen “now” angle'],
+  ['brilliantbizplanner.com','Niche keyword rich'],
+  ['executebrilliant.co','Short modern .co']
+];
+(function(){
+  var html = '';
+  DOMS.forEach(function(d, i){
+    html += '<div class="dom"><span class="rn">' + (i+1) + '</span>' + d[0] + '<span class="dnote">' + d[1] + '</span></div>';
+  });
+  document.getElementById('domList').innerHTML = html;
+})();
+
+/* ---------------- CHECKLIST ---------------- */
+var STEPS = [
+  ['Validate the niche','Spend 30 minutes inside the Competitors tab — read reviews on 3 shops and note what buyers praise and complain about.'],
+  ['Lock your title &amp; keyword','Pick your product title from the Titles tab (top 3 have the strongest search demand) and note its target keyword.'],
+  ['Secure your brand','Choose a domain from the Domains tab and register it, plus matching Instagram/TikTok handles.'],
+  ['Design the planner','Build the portrait, print-friendly pages in Canva using your white base + blue accent: Goals &amp; Vision, Content Calendar, Project Planner, Notes &amp; Ideas, Finance Tracker, Habit Tracker.'],
+  ['Add hyperlinks &amp; export','Link every tab and index card, export as PDF, and test all links in GoodNotes before launch.'],
+  ['List on Payhip','Create the Payhip product: 5–7 preview images, benefit-led description using your target keyword, launch price and a discount coupon.'],
+  ['Build the website &amp; landing page','Use the two Hostinger prompts in the Resources tab — one for the full site (Horizons), one for the ad landing page.'],
+  ['Set up email capture','Connect Kit with a free “sample pages” lead magnet and a 3-email launch sequence.'],
+  ['Publish 4 blog posts','Start with the top 4 ideas in the Blog tab — each targets a real search keyword and links to your Payhip listing.'],
+  ['Launch TikTok short-form','Post 1 “plan with me” or planner walkthrough video daily for 14 days; note which hooks get saves and shares.'],
+  ['Turn on paid traffic','Start Meta ads retargeting site visitors, then add a small Google Ads search campaign on “undated business planner”.'],
+  ['Review &amp; optimise','After 30 days, compare real numbers to the Dashboard estimate; double down on the traffic source with the cheapest sales.']
+];
+(function(){
+  var html = '';
+  STEPS.forEach(function(s, i){
+    html += '<div class="chk"><span class="box">✓</span><span class="ct"><b>Step ' + (i+1) + ': ' + s[0] + '.</b> ' + s[1] + '</span></div>';
+  });
+  var el = document.getElementById('chkList');
+  el.innerHTML = html;
+  el.querySelectorAll('.chk').forEach(function(row){
+    row.addEventListener('click', function(){ row.classList.toggle('done'); });
+  });
+})();
+
+/* ---------------- COPY TO CLIPBOARD ---------------- */
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var text = document.getElementById(btn.getAttribute('data-copy')).innerText;
+    function ok(){
+      var old = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = '✅ Copied!';
+      setTimeout(function(){ btn.classList.remove('copied'); btn.innerHTML = old; }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); ok(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>
